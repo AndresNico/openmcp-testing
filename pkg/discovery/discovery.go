@@ -16,7 +16,7 @@ import (
 	"sigs.k8s.io/e2e-framework/pkg/envconf"
 
 	discoverypkg "github.com/openmcp-project/extensibility-utils/pkg/discovery"
-	discoveryv1alpha1 "github.com/openmcp-project/extensibility-utils/pkg/discovery/api/v1alpha1"
+	discoveryapi "github.com/openmcp-project/extensibility-utils/pkg/discovery/api"
 	v2 "ocm.software/open-component-model/bindings/go/descriptor/v2"
 	ocmv1alpha1 "ocm.software/open-component-model/bindings/go/kubernetes/controller/api/v1alpha1"
 	"ocm.software/open-component-model/bindings/go/runtime"
@@ -60,7 +60,7 @@ type ResourceInput struct {
 // DiscoveryEntry describes one Discovery object with its config and the components to seed into its status.components.
 type DiscoveryEntry struct {
 	// Config is the provider's DiscoveryConfig for this discovery ID. Used to derive the component-match label keys and selectors.
-	Config discoveryv1alpha1.DiscoveryConfig
+	Config discoveryapi.DiscoveryConfig
 	// Components are seeded into the Discovery's status.components. Empty means a Discovery with no components.
 	Components []ComponentInput
 }
