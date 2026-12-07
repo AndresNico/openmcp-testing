@@ -87,10 +87,16 @@ func TestMain(m *testing.M) {
 				Provider: "flux",
 				Discoveries: map[string]discovery.DiscoveryEntry{
 					"flux": {
-						Components: []discovery.ComponentInput{{
-							Version:        "v2.0.0",
-							ImageAccessURL: "ghcr.io/openmcp-project/flux/image:v2.0.0",
-						}},
+						Components: []discovery.ComponentInput{
+							{
+								Version:        "v1.0.0",
+								ImageAccessURL: "ghcr.io/openmcp-project/flux/image:v1.0.0",
+							},
+							{
+								Version:        "v2.0.0",
+								ImageAccessURL: "ghcr.io/openmcp-project/flux/image:v2.0.0",
+							},
+						},
 					},
 				},
 			},

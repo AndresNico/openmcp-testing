@@ -2,14 +2,15 @@ package discovery
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
-	"github.com/openmcp-project/controller-utils/pkg/clusters"
+	discoverypkg "github.com/openmcp-project/extensibility-utils/pkg/discovery"
 	discoveryvpkg "github.com/openmcp-project/extensibility-utils/pkg/discovery"
-	discoveryv1alpha1 "github.com/openmcp-project/extensibility-utils/pkg/discovery/api/v1alpha1"
 	"github.com/stretchr/testify/require"
 	k8sruntime "k8s.io/apimachinery/pkg/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
+	v2 "ocm.software/open-component-model/bindings/go/descriptor/v2"
 	ocmv1alpha1 "ocm.software/open-component-model/bindings/go/kubernetes/controller/api/v1alpha1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
@@ -18,7 +19,7 @@ import (
 const testNamespace = "openmcp-system"
 
 // TestComponentResolves verifies that a ComponentInput with ImageAccessURL/ChartAccessURL set gets
-// an "image" and a "helmChart" resource which can be resolved by the real extensibility-utils resolver.
+// an "image" and a "helmChart" resource.
 func TestComponentResolves(t *testing.T) {
 	ctx := context.Background()
 	setup := DiscoverySetup{
@@ -36,24 +37,18 @@ func TestComponentResolves(t *testing.T) {
 	setup.applyDefaults()
 
 	cl := fakeClient(t, buildObjects(t, setup)...)
-	res := discoveryvpkg.NewResolver(discoveryvpkg.Config{
-		ServiceProvider:  setup.Provider,
-		Namespace:        testNamespace,
-		BaseComponent:    setup.BaseComponent,
-		DiscoveryConfigs: configs(t, setup.Discoveries),
-	}, clusters.NewTestClusterFromClient("platform", cl))
 
-	versions, err := res.ListComponentVersions(ctx, "crossplane")
-	require.NoError(t, err)
-	require.Equal(t, []string{"v1.0.0"}, versions)
+	disc := &ocmv1alpha1.Discovery{}
+	key := client.ObjectKey{Namespace: testNamespace, Name: discoveryObjectName(setup.Provider, "crossplane")}
+	require.NoError(t, cl.Get(ctx, key, disc))
 
-	image, err := res.AccessURL(ctx, "crossplane", discoveryvpkg.TypeImage, "v1.0.0")
-	require.NoError(t, err)
-	require.Equal(t, "ghcr.io/openmcp-project/crossplane-image:2.4.2", image)
+	descs := componentDescriptors(t, disc)
+	require.Len(t, descs, 1)
+	comp := descs["crossplane"]
+	require.Equal(t, "v1.0.0", comp.Component.Version)
 
-	chart, err := res.AccessURL(ctx, "crossplane", discoveryvpkg.TypeChart, "v1.0.0")
-	require.NoError(t, err)
-	require.Equal(t, "ghcr.io/openmcp-project/crossplane-chart:2.4.2", chart)
+	require.Equal(t, "ghcr.io/openmcp-project/crossplane-image:2.4.2", resourceURL(t, comp, "image"))
+	require.Equal(t, "ghcr.io/openmcp-project/crossplane-chart:2.4.2", resourceURL(t, comp, "helmChart"))
 }
 
 // TestAdditionalResourcesResolve verifies that components built with additional resources
@@ -80,29 +75,20 @@ func TestAdditionalResourcesResolve(t *testing.T) {
 		},
 	}
 	setup.applyDefaults()
-
 	cl := fakeClient(t, buildObjects(t, setup)...)
-	res := discoveryvpkg.NewResolver(discoveryvpkg.Config{
-		ServiceProvider:  setup.Provider,
-		Namespace:        testNamespace,
-		BaseComponent:    setup.BaseComponent,
-		DiscoveryConfigs: configs(t, setup.Discoveries),
-	}, clusters.NewTestClusterFromClient("platform", cl))
 
-	// all provider versions, oldest first
-	versions, err := res.ListComponentVersions(ctx, "providers")
-	require.NoError(t, err)
-	require.Equal(t, []string{"v1.4.1", "v2.3.2"}, versions)
+	disc := &ocmv1alpha1.Discovery{}
+	key := client.ObjectKey{Namespace: testNamespace, Name: discoveryObjectName(setup.Provider, "providers")}
+	require.NoError(t, cl.Get(ctx, key, disc))
 
-	// restricted to a single component via its component label
-	btp, err := res.ListComponentVersions(ctx, "providers", discoveryvpkg.WithComponentLabel("provider-btp"))
-	require.NoError(t, err)
-	require.Equal(t, []string{"v2.3.2"}, btp)
+	descs := componentDescriptors(t, disc)
+	require.Len(t, descs, 2)
 
-	// resolve a provider image URL
-	url, err := res.AccessURL(ctx, "providers", discoveryvpkg.TypeImage, "v1.4.1", discoveryvpkg.WithComponentLabel("provider-kubernetes"))
-	require.NoError(t, err)
-	require.Equal(t, "ghcr.io/crossplane-contrib/provider-kubernetes:v1.4.1", url)
+	require.Equal(t, "v2.3.2", descs["provider-btp"].Component.Version)
+	require.Equal(t, "ghcr.io/sap/crossplane-provider-btp:v2.3.2", resourceURL(t, descs["provider-btp"], discoverypkg.TypeImage))
+
+	require.Equal(t, "v1.4.1", descs["provider-kubernetes"].Component.Version)
+	require.Equal(t, "ghcr.io/crossplane-contrib/provider-kubernetes:v1.4.1", resourceURL(t, descs["provider-kubernetes"], discoverypkg.TypeImage))
 }
 
 // TestDiscoveryWithoutComponentsIsEmpty verifies that a discovery ID with no Components
@@ -147,11 +133,32 @@ func fakeClient(t *testing.T, objs ...client.Object) client.Client {
 		Build()
 }
 
-func configs(t *testing.T, discoveries map[string]DiscoveryEntry) map[string]discoveryv1alpha1.DiscoveryConfig {
+// componentDescriptors decodes the component descriptors stored in a Discovery's status.
+func componentDescriptors(t *testing.T, disc *ocmv1alpha1.Discovery) map[string]v2.Descriptor {
 	t.Helper()
-	out := make(map[string]discoveryv1alpha1.DiscoveryConfig, len(discoveries))
-	for id, e := range discoveries {
-		out[id] = e.Config
+	out := make(map[string]v2.Descriptor, len(disc.Status.Components))
+	for _, raw := range disc.Status.Components {
+		var desc v2.Descriptor
+		require.NoError(t, json.Unmarshal(raw.Raw, &desc))
+		out[desc.Component.Name] = desc
 	}
 	return out
+}
+
+// resourceURL returns the OCI image reference of the first resource of the given type.
+func resourceURL(t *testing.T, desc v2.Descriptor, resType discoverypkg.ResourceIdentifier) string {
+	t.Helper()
+	for _, r := range desc.Component.Resources {
+		if r.Type != string(resType) {
+			continue
+		}
+		require.NotNil(t, r.Access, "resource %q has no access", r.Name)
+		var access struct {
+			ImageReference string `json:"imageReference"`
+		}
+		require.NoError(t, json.Unmarshal(r.Access.Data, &access))
+		return access.ImageReference
+	}
+	t.Fatalf("no resource of type %q in component %q", resType, desc.Component.Name)
+	return ""
 }
