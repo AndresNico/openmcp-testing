@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	discoverypkg "github.com/openmcp-project/extensibility-utils/pkg/discovery"
-	discoveryvpkg "github.com/openmcp-project/extensibility-utils/pkg/discovery"
 	"github.com/stretchr/testify/require"
 	k8sruntime "k8s.io/apimachinery/pkg/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -63,12 +62,12 @@ func TestAdditionalResourcesResolve(t *testing.T) {
 					{
 						Name:                "provider-btp",
 						Version:             "v2.3.2",
-						AdditionalResources: []ResourceInput{{Type: discoveryvpkg.TypeImage, URL: "ghcr.io/sap/crossplane-provider-btp:v2.3.2"}},
+						AdditionalResources: []ResourceInput{{Type: discoverypkg.TypeImage, URL: "ghcr.io/sap/crossplane-provider-btp:v2.3.2"}},
 					},
 					{
 						Name:                "provider-kubernetes",
 						Version:             "v1.4.1",
-						AdditionalResources: []ResourceInput{{Type: discoveryvpkg.TypeImage, URL: "ghcr.io/crossplane-contrib/provider-kubernetes:v1.4.1"}},
+						AdditionalResources: []ResourceInput{{Type: discoverypkg.TypeImage, URL: "ghcr.io/crossplane-contrib/provider-kubernetes:v1.4.1"}},
 					},
 				},
 			},
