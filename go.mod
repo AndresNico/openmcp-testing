@@ -7,7 +7,7 @@ require (
 	github.com/fluxcd/helm-controller/api v1.7.2
 	github.com/fluxcd/kustomize-controller/api v1.10.2
 	github.com/fluxcd/source-controller/api v1.10.2
-	github.com/openmcp-project/extensibility-utils v0.0.0-00010101000000-000000000000
+	github.com/openmcp-project/extensibility-utils v0.5.0
 	github.com/openmcp-project/openmcp-operator/api v1.4.5
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.37.3
@@ -22,8 +22,6 @@ require (
 	sigs.k8s.io/kind v0.33.0
 	sigs.k8s.io/yaml v1.6.0
 )
-
-replace github.com/openmcp-project/extensibility-utils => github.com/andresnico/extensibility-utils v0.0.0-20261207072440-1a5cb4ebb346
 
 require (
 	al.essio.dev/pkg/shellescape v1.5.1 // indirect

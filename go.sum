@@ -4,8 +4,6 @@ github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk
 github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
-github.com/andresnico/extensibility-utils v0.0.0-20261207072440-1a5cb4ebb346 h1:P11SygYh2NCRNk8Rn+LGl3OQmTj0RlrWBwDyh5OEiBw=
-github.com/andresnico/extensibility-utils v0.0.0-20261207072440-1a5cb4ebb346/go.mod h1:ujrFeS54aFmbL4ykzQXdeZRwZ66AtXrh3h+aeuWQC7A=
 github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPdPJAN/hZIm0C4OItdklCFmMRWYpio=
 github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
 github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
@@ -152,6 +150,8 @@ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJw
 github.com/opencontainers/image-spec v1.1.1/go.mod h1:qpqAh3Dmcf36wStyyWU+kCeDgrGnAve2nCC8+7h8Q0M=
 github.com/openmcp-project/controller-utils v0.35.0 h1:0ZnHIkwKRAK8tHywXkkHPnkvxVkBm6zxdHVFg4QWphw=
 github.com/openmcp-project/controller-utils v0.35.0/go.mod h1:K8ustN4fXrtv4uM4hWe5205xZriiwigybfPoDictLRk=
+github.com/openmcp-project/extensibility-utils v0.5.0 h1:TQ48THty0eo5RD/wq4D9W1mNVntDAdbtF1+i1iJHxPA=
+github.com/openmcp-project/extensibility-utils v0.5.0/go.mod h1:ujrFeS54aFmbL4ykzQXdeZRwZ66AtXrh3h+aeuWQC7A=
 github.com/openmcp-project/openmcp-operator/api v1.4.5 h1:voi/0DxnbEvyn13mMPW+5Bzac9+pE2P9r+21LYCX5R0=
 github.com/openmcp-project/openmcp-operator/api v1.4.5/go.mod h1:CV+5zOszLVPMinTPIISUHjc4eVmS2P6+aGkEQAmO2O4=
 github.com/pelletier/go-toml v1.9.5 h1:4yBQzkHv+7BHq2PQUZF3Mx0IYxG7LsP222s7Agd3ve8=
