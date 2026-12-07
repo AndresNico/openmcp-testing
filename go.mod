@@ -7,7 +7,6 @@ require (
 	github.com/fluxcd/helm-controller/api v1.7.2
 	github.com/fluxcd/kustomize-controller/api v1.10.2
 	github.com/fluxcd/source-controller/api v1.10.2
-	github.com/openmcp-project/controller-utils v0.35.0
 	github.com/openmcp-project/extensibility-utils v0.0.0-00010101000000-000000000000
 	github.com/openmcp-project/openmcp-operator/api v1.4.5
 	github.com/stretchr/testify v1.12.1
@@ -24,7 +23,7 @@ require (
 	sigs.k8s.io/yaml v1.6.0
 )
 
-replace github.com/openmcp-project/extensibility-utils => github.com/andresnico/extensibility-utils v0.0.0-20261202133656-c44e23bdba67
+replace github.com/openmcp-project/extensibility-utils => ../extensibility-utils
 
 require (
 	al.essio.dev/pkg/shellescape v1.5.1 // indirect
@@ -39,8 +38,8 @@ require (
 	github.com/emicklei/go-restful/v3 v3.14.0 // indirect
 	github.com/evanphx/json-patch/v5 v5.9.11 // indirect
 	github.com/fluxcd/pkg/apis/acl v0.12.0 // indirect
-	github.com/fluxcd/pkg/apis/kustomize v1.23.0 // indirect
-	github.com/fluxcd/pkg/apis/meta v1.38.0 // indirect
+	github.com/fluxcd/pkg/apis/kustomize v1.24.0 // indirect
+	github.com/fluxcd/pkg/apis/meta v1.40.0 // indirect
 	github.com/fluxcd/pkg/kustomize v1.44.0 // indirect
 	github.com/fluxcd/pkg/tar v1.4.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
@@ -76,6 +75,7 @@ require (
 	github.com/nlepage/go-tarfs v1.2.1 // indirect
 	github.com/opencontainers/go-digest v1.0.0 // indirect
 	github.com/opencontainers/image-spec v1.1.1 // indirect
+	github.com/openmcp-project/controller-utils v0.35.0 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
@@ -93,11 +93,11 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/net v0.62.0 // indirect
-	golang.org/x/oauth2 v0.37.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
