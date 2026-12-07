@@ -23,7 +23,7 @@ require (
 	sigs.k8s.io/yaml v1.6.0
 )
 
-replace github.com/openmcp-project/extensibility-utils => ../extensibility-utils
+replace github.com/openmcp-project/extensibility-utils => github.com/andresnico/extensibility-utils v0.0.0-20261207072440-1a5cb4ebb346
 
 require (
 	al.essio.dev/pkg/shellescape v1.5.1 // indirect
