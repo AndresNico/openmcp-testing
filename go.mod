@@ -9,6 +9,8 @@ require (
 	github.com/fluxcd/source-controller/api v1.10.2
 	github.com/openmcp-project/extensibility-utils v0.5.0
 	github.com/openmcp-project/openmcp-operator/api v1.4.6
+	github.com/openmcp-project/openmcp-operator/lib v1.4.6
+	github.com/prometheus/common v0.73.1
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.37.3
 	k8s.io/apiextensions-apiserver v0.37.3
@@ -81,7 +83,6 @@ require (
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect
-	github.com/prometheus/common v0.73.1 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/spf13/cobra v1.10.2 // indirect

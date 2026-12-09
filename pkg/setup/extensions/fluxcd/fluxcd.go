@@ -115,6 +115,12 @@ func (f *FluxCD) Install(ctx context.Context, cfg *envconf.Config) error {
 	return nil
 }
 
+// Uninstall implements [extensions.Extension].
+func (f *FluxCD) Uninstall(context.Context, *envconf.Config) error {
+	// currently nil to prevent unintentionally uninstalling flux when running against real environments
+	return nil
+}
+
 // RegisterSchemes registers FluxCD's custom resource schemes with the Kubernetes client.
 // This enables the test framework to work with FluxCD custom resources like HelmRelease,
 // Kustomization, GitRepository, HelmRepository, etc.
